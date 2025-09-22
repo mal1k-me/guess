@@ -1,5 +1,4 @@
-use colored::*;
-use rand;
+use colored::Colorize;
 use std::cmp::Ordering;
 use std::io::{self, Write};
 use std::sync::LazyLock;
