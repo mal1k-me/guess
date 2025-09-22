@@ -4,7 +4,8 @@ use std::cmp::Ordering;
 use std::io::{self, Write};
 use std::sync::LazyLock;
 
-static SECRET: LazyLock<u8> = LazyLock::new(|| rand::random_range(1..=100));
+static SECRET_MAX: u8 = 100;
+static SECRET: LazyLock<u8> = LazyLock::new(|| rand::random_range(1..=SECRET_MAX));
 
 fn main() {
     print!("Guess the number!");
@@ -50,9 +51,19 @@ fn guess() -> Option<u8> {
     }
 
     let guess: u8 = match guess.trim().parse() {
-        Ok(num) => num,
+        Ok(num) if num >= 1 && num <= SECRET_MAX => num,
+        Ok(_) => {
+            println!(
+                "{}",
+                format!("Please enter a valid number! (>= 1, <= {})", SECRET_MAX).red()
+            );
+            return None;
+        }
         Err(_) => {
-            println!("{}", "Please enter a valid number!".red());
+            println!(
+                "{}",
+                format!("Please enter a valid number! (>= 1, <= {})", SECRET_MAX).red()
+            );
             return None;
         }
     };
