@@ -72,7 +72,10 @@ fn guess() -> Option<u8> {
 fn print_secret() {
     let is_test = std::env::args().any(|arg| arg == "--test");
     if is_test {
-        println!(" (The secret number is {})", *SECRET);
+        println!(
+            "{}",
+            format!(" (The secret number is {})", *SECRET).bright_black()
+        );
     } else {
         println!();
     }
